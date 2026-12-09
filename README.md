@@ -94,3 +94,18 @@ doesn't implement.
 - 沒有暫存器分塊（register tiling，每個執行緒目前只計算一個輸出值）。
 - 僅支援 INT8、僅支援對稱量化（沒有 INT4，也沒有零點偏移）。
 - 僅在單一 GPU 架構（sm_86）上驗證過。
+
+## References / 參考資料
+
+The kernels were written from scratch in this project. They build on the published work and tools below. Thank you to everyone listed here.
+核心程式是在本專案中從零寫成，建立在以下已發表的研究與工具之上。感謝以下每一位作者。
+
+- **INT8 quantized matrix multiply for LLMs:** Tim Dettmers, Mike Lewis, Younes Belkada and Luke Zettlemoyer (2022). *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale.* NeurIPS. https://arxiv.org/abs/2208.07339
+- **Activation-aware INT8 quantization:** Guangxuan Xiao, Ji Lin, Mickael Seznec, Hao Wu, Julien Demouth and Song Han (2023). *SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models.* ICML. https://arxiv.org/abs/2211.10438
+- **Tools:** NVIDIA's CUDA Toolkit, the `__dp4a` intrinsic and cuBLAS (the speed baseline), documented in the NVIDIA CUDA C++ Programming Guide. https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+
+## Acknowledgements / 致謝
+
+Built by Han Yu (Heidi) Wang in partnership with Claude (Anthropic).
+由王涵宇與 Claude（Anthropic）共同打造。
+
